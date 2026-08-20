@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";import { adminCookieName } from "../../../admin-auth";
+export async function GET(request:Request){const response=NextResponse.redirect(new URL("/",request.url));response.cookies.set(adminCookieName,"",{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:0});return response;}
